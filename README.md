@@ -1,63 +1,128 @@
-# Sony A7R III — Open Gate & Firmware Research
+# [ NFT-Ai // SONY A7R III // OPEN GATE LAB ]
 
-**Independent research by [NFT-Ai](https://github.com/NFT-Ai)**  
-**Camera:** Sony Alpha 7R III (ILCE-7RM3) · **Status:** research / testers wanted
+\`\`\`text
+   .-------------------------------------------------------------------.
+   |  _   _ _____ _____        _    ___   ____  _____   ___   ____      |
+   | | \\ | |  ___|_   _|      / \\  |_ _| |  _ \\|___ / / _ \\ |  _ \\     |
+   | |  \\| | |_    | | _____ / _ \\  | |  | |_) | |_ \\| | | || |_) |    |
+   | | |\\  |  _|   | ||_____/ ___ \\ | |  |  _ < ___) | |_| ||  __/     |
+   | |_| \\_|_|     |_|     /_/   \\_\\___| |_| \\_\\____/ \\___/ |_|        |
+   |                                                                   |
+   |          [ A7R III / OPEN GATE / FIRMWARE LAB ]                   |
+   |             .:: SIGNAL FOUND :: READ ONLY ::.                    |
+   '-------------------------------------------------------------------'
+\`\`\`
 
-> This is a public fork of [ArcaneLantern/a7iii-open-gate-test](https://github.com/ArcaneLantern/a7iii-open-gate-test). The upstream project targets the **A7 III (ILCE-7M3)**. Our research targets the **A7R III (ILCE-7RM3)**, a different camera. Upstream test kits and memory patches must **not** be assumed compatible.
+```text
+[BOOT]  1990s underground terminal aesthetics // modern camera research
+[HOST]  NFT-Ai / Sony A7R III research node
+[MODE]  READ ONLY
+[GOAL]  OPEN GATE 3:2 + 10-BIT VIDEO
+[STATE] EXPERIMENTAL — NO WORKING PATCH CONFIRMED
+```
 
-## About this project
+**Independent research by NFT-Ai — Mariusz "Mario" Zdanowski**  
+**Hardware:** Sony Alpha 7R III / ILCE-7RM3  
+**Origin:** Fork of [ArcaneLantern/a7iii-open-gate-test](https://github.com/ArcaneLantern/a7iii-open-gate-test)
 
-I am investigating the Sony A7R III imaging pipeline, sensor readout, recording formats and firmware constraints. The goal is to determine experimentally whether the camera can support **full-sensor 3:2 Open Gate video** and **10-bit recording**, and what limits are imposed by sensor timing, image processing, memory bandwidth and the encoder.
+> **[!] MODEL WARNING:** Upstream targets **A7 III (ILCE-7M3)**, not **A7R III (ILCE-7RM3)**. Memory offsets, firmware versions and test kits are **not interchangeable** without independent validation.
 
-This repository is intended for transparent technical collaboration. Results will be labeled **confirmed**, **hypothesis**, or **not yet verified**.
+## 00 / THE MISSION — BREAK DOWN THE BLACK BOX
 
-## Camera and imaging capabilities
+We're reverse engineering the Sony A7R III imaging stack to find out what the sensor, front end, frame buffers and video encoder can *actually* do. No hype, no imaginary unlocked features: **measure first, patch never (during the current phase)**.
 
-| Component / feature | Baseline / research status |
+```text
+   [ CMOS SENSOR ] ---> [ FRONT END ] ---> [ IMAGE CORE ] ---> [ CODEC ]
+          |                  |                  |                |
+       WINDOW             TIMING              BUFFERS         8/10 BIT?
+       3:2 ?              SYNC ?              LIMITS ?        OUTPUT ?
+```
+
+**Targets:** full-height **3:2 Open Gate**, potential **10-bit recording**, readout geometry, rolling-shutter timing, codec capabilities and reproducible analysis.
+
+**Evidence tags:** `[CONFIRMED]` direct observation · `[HYPOTHESIS]` plausible explanation · `[UNVERIFIED]` requires a test.
+
+## 01 / TARGET HARDWARE — ILCE-7RM3
+
+| SYSTEM ID | STOCK CAPABILITY / CURRENT FINDING |
 | --- | --- |
-| Camera | Sony Alpha 7R III, ILCE-7RM3 |
-| Sensor | Full-frame Exmor R CMOS, approximately **42.4 MP effective** |
-| Still photographs | Up to approximately **7952 × 5304**, 3:2 aspect ratio; RAW/JPEG |
-| Continuous still shooting | Up to **10 fps** (subject to mode and conditions) |
-| Standard internal video | Up to **3840 × 2160 (4K UHD)**; up to 30p in supported TV systems |
-| Full HD video | Up to **120p** in supported modes |
-| Standard internal recording | 8-bit; 10-bit internal recording **not established** |
-| Open Gate 3:2 video | **Not confirmed** — research objective, not a working feature |
-| Firmware version installed on research camera | **Not yet verified**; do not infer it from the upstream A7 III firmware 4.04 |
-| Software environment observed on camera | ARMv7, Sony CXD900X0, Linux `3.0.27_nl-rt106+`, BusyBox |
-| Access tooling | **Sony-PMCA-RE service shell**; this is an external research tool, **not a framework installed on the camera** |
+| Camera | Sony Alpha 7R III (ILCE-7RM3) |
+| Sensor | Full-frame Exmor R CMOS; ~42.4 MP effective |
+| Still image | Up to 7952 × 5304 pixels, 3:2; RAW / JPEG |
+| Still burst | Up to 10 fps in supported conditions |
+| Video | 4K UHD up to 3840 × 2160 / 30p in supported modes |
+| High-frame-rate video | Full HD up to 120p in supported modes |
+| Internal video depth | Stock 8-bit; 10-bit unlock **not demonstrated** |
+| Full-height 3:2 video | **[UNVERIFIED]** research target |
+| Installed firmware version | **[UNVERIFIED]** not yet recorded from this camera |
+| Observed OS | Linux `3.0.27_nl-rt106+` / ARMv7 / BusyBox |
+| Observed platform | Sony CXD900X0 |
+| Research tooling | External **Sony-PMCA-RE** service shell — **not** a framework installed on the camera |
 
-*Published camera specifications describe stock functionality. Potential Open Gate and 10-bit modes remain experimental questions.*
+**Note:** These stock camera capabilities do **not** establish that Open Gate or 10-bit recording can be enabled.
 
-## What we have done
+## 02 / ACCESS GRANTED — CURRENT LAB STATUS
 
-- Established a Sony-PMCA-RE service-shell connection to the A7R III.
-- Read individual system libraries and the imaging executable.
-- Acquired a local, read-only image of internal flash device `/dev/nflasha`.
-- Verified image length: **1,954,545,664 bytes** (approximately 1.82 GiB).
-- Recorded SHA-256: `6b1e4ffad41c500c677d96b895769bd2179bd86f727cf73cbb1e90dc22d609dc`.
-- Observed a nonstandard-looking flash header beginning with `82461.00` and partition-related strings; **partition layout and image integrity remain to be independently validated**.
-- Started offline reverse engineering. No working Open Gate or 10-bit modification has been demonstrated on this A7R III.
+```text
+[OK] Service-shell access through Sony-PMCA-RE
+[OK] Read-only extraction of selected camera binaries
+[OK] RAW flash image acquired: /dev/nflasha
+[OK] Image length: 1,954,545,664 bytes (~1.82 GiB)
+[OK] SHA-256 fingerprint recorded
+[??] Partition map not yet validated
+[??] Full image integrity not independently verified
+[--] Open Gate video not demonstrated on A7R III
+[--] 10-bit recording not demonstrated on A7R III
+```
 
-**Proprietary firmware images and camera-specific private data are not published.** Research notes: [A7R III research](research/a7r3/README.md).
+`SHA256 6b1e4ffad41c500c677d96b895769bd2179bd86f727cf73cbb1e90dc22d609dc`
 
-## Research roadmap
+The local dump begins with the observed identifier `82461.00`. Partition-related strings were found, but the partition table is **not yet decoded**. Proprietary firmware binaries and private camera data **are not distributed**.
 
-1. Validate and map the flash image and its partitions.
-2. Identify the exact installed firmware version and relevant imaging binaries.
-3. Trace sensor register tables, active window geometry, rolling-shutter timing and readout modes.
-4. Trace the sensor → front end → image processing → encoder path and its frame-buffer constraints.
-5. Determine whether full-height 3:2 readout is technically feasible at useful frame rates.
-6. Investigate codec firmware and 8-bit/10-bit pipeline capabilities, including any hardware limits.
-7. Publish reproducible **read-only** diagnostics and measurements before considering any invasive experiments.
+[Read the A7R III research notes](research/a7r3/README.md).
 
-## Testers and contributors wanted
+## 03 / TODO.SYS — RESEARCH QUEUE
 
-We welcome A7R III owners, firmware analysts, reverse engineers and developers familiar with Sony cameras, ARM/Linux, image sensors or video codecs.
+1. `[ ]` Validate RAW dump layout and map partitions.
+2. `[ ]` Determine installed A7R III firmware version from evidence.
+3. `[ ]` Identify sensor register tables and full-height readout modes.
+4. `[ ]` Trace front-end timing, frame sync, image buffers and scaling.
+5. `[ ]` Analyze codec firmware, supported pixel formats and bit depths.
+6. `[ ]` Model Open Gate feasibility and frame-rate/bandwidth limits.
+7. `[ ]` Publish reproducible, read-only diagnostics and results.
 
-**Useful contributions:** exact model and firmware version, stock-mode video specifications, read-only diagnostic output, timing measurements, reproducible logs, static analysis, and independent review of findings. Please open an **Issue** with the camera model, firmware version, TV system (PAL/NTSC), method and observations. **Do not upload full firmware dumps, serial numbers or other personal data.**
+## 04 / CALL FOR TESTERS — JOIN THE SIGNAL
 
-**Safety policy:** camera-side operations in this research phase are strictly **read-only**. No flashing, RAM patching or modification of camera settings is part of the current A7R III test procedure. The upstream A7 III test kits are **not validated for A7R III**.
+**Wanted:** Sony A7R III owners, ARM/Linux reverse engineers, sensor specialists, video-codec developers and people who can independently review our findings.
+
+Open a **GitHub Issue** with your camera model, exact firmware version, PAL/NTSC setting, test conditions and reproducible observations. Logs, stock-mode measurements and **read-only** diagnostics are useful.
+
+**Do not upload** proprietary firmware dumps, serial numbers or private camera data. **Do not run the upstream A7 III memory patches on an A7R III.**
+
+```text
++----------------------------------------------------------+
+|  IRC / RETRO CONTACT CARD                                |
+|  nick:      Mario                                        |
+|  channel:   #a7r3-opengate                               |
+|  network:   [fictional / not hosted]                     |
+|  status:    concept only — no live IRC service exists    |
+|                                                          |
+|  REAL CONTACT: GitHub Issues / NFT-Ai/sony-a7r3-open-gate|
++----------------------------------------------------------+
+```
+
+**Actual contact:** [Open a GitHub Issue](https://github.com/NFT-Ai/sony-a7r3-open-gate/issues). The IRC entry above is a **fictional retro-style placeholder**, not an active communication channel.
+
+## 05 / RULES OF ENGAGEMENT
+
+```text
+$ camera --access read-only
+$ firmware --flash NEVER
+$ ram --patch DISABLED
+$ analysis --target offline-copy
+```
+
+This A7R III research phase uses **read-only camera operations only**. No flashing, RAM patching or settings changes. Original upstream A7 III notes remain below as historical reference, **not as validated A7R III instructions**.
 
 ---
 
