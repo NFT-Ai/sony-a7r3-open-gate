@@ -1,3 +1,69 @@
+# Sony A7R III — Open Gate & Firmware Research
+
+**Independent research by [NFT-Ai](https://github.com/NFT-Ai)**  
+**Camera:** Sony Alpha 7R III (ILCE-7RM3) · **Status:** research / testers wanted
+
+> This is a public fork of [ArcaneLantern/a7iii-open-gate-test](https://github.com/ArcaneLantern/a7iii-open-gate-test). The upstream project targets the **A7 III (ILCE-7M3)**. Our research targets the **A7R III (ILCE-7RM3)**, a different camera. Upstream test kits and memory patches must **not** be assumed compatible.
+
+## About this project
+
+I am investigating the Sony A7R III imaging pipeline, sensor readout, recording formats and firmware constraints. The goal is to determine experimentally whether the camera can support **full-sensor 3:2 Open Gate video** and **10-bit recording**, and what limits are imposed by sensor timing, image processing, memory bandwidth and the encoder.
+
+This repository is intended for transparent technical collaboration. Results will be labeled **confirmed**, **hypothesis**, or **not yet verified**.
+
+## Camera and imaging capabilities
+
+| Component / feature | Baseline / research status |
+| --- | --- |
+| Camera | Sony Alpha 7R III, ILCE-7RM3 |
+| Sensor | Full-frame Exmor R CMOS, approximately **42.4 MP effective** |
+| Still photographs | Up to approximately **7952 × 5304**, 3:2 aspect ratio; RAW/JPEG |
+| Continuous still shooting | Up to **10 fps** (subject to mode and conditions) |
+| Standard internal video | Up to **3840 × 2160 (4K UHD)**; up to 30p in supported TV systems |
+| Full HD video | Up to **120p** in supported modes |
+| Standard internal recording | 8-bit; 10-bit internal recording **not established** |
+| Open Gate 3:2 video | **Not confirmed** — research objective, not a working feature |
+| Firmware version installed on research camera | **Not yet verified**; do not infer it from the upstream A7 III firmware 4.04 |
+| Software environment observed on camera | ARMv7, Sony CXD900X0, Linux `3.0.27_nl-rt106+`, BusyBox |
+| Access tooling | **Sony-PMCA-RE service shell**; this is an external research tool, **not a framework installed on the camera** |
+
+*Published camera specifications describe stock functionality. Potential Open Gate and 10-bit modes remain experimental questions.*
+
+## What we have done
+
+- Established a Sony-PMCA-RE service-shell connection to the A7R III.
+- Read individual system libraries and the imaging executable.
+- Acquired a local, read-only image of internal flash device `/dev/nflasha`.
+- Verified image length: **1,954,545,664 bytes** (approximately 1.82 GiB).
+- Recorded SHA-256: `6b1e4ffad41c500c677d96b895769bd2179bd86f727cf73cbb1e90dc22d609dc`.
+- Observed a nonstandard-looking flash header beginning with `82461.00` and partition-related strings; **partition layout and image integrity remain to be independently validated**.
+- Started offline reverse engineering. No working Open Gate or 10-bit modification has been demonstrated on this A7R III.
+
+**Proprietary firmware images and camera-specific private data are not published.** Research notes: [A7R III research](research/a7r3/README.md).
+
+## Research roadmap
+
+1. Validate and map the flash image and its partitions.
+2. Identify the exact installed firmware version and relevant imaging binaries.
+3. Trace sensor register tables, active window geometry, rolling-shutter timing and readout modes.
+4. Trace the sensor → front end → image processing → encoder path and its frame-buffer constraints.
+5. Determine whether full-height 3:2 readout is technically feasible at useful frame rates.
+6. Investigate codec firmware and 8-bit/10-bit pipeline capabilities, including any hardware limits.
+7. Publish reproducible **read-only** diagnostics and measurements before considering any invasive experiments.
+
+## Testers and contributors wanted
+
+We welcome A7R III owners, firmware analysts, reverse engineers and developers familiar with Sony cameras, ARM/Linux, image sensors or video codecs.
+
+**Useful contributions:** exact model and firmware version, stock-mode video specifications, read-only diagnostic output, timing measurements, reproducible logs, static analysis, and independent review of findings. Please open an **Issue** with the camera model, firmware version, TV system (PAL/NTSC), method and observations. **Do not upload full firmware dumps, serial numbers or other personal data.**
+
+**Safety policy:** camera-side operations in this research phase are strictly **read-only**. No flashing, RAM patching or modification of camera settings is part of the current A7R III test procedure. The upstream A7 III test kits are **not validated for A7R III**.
+
+---
+
+<details>
+<summary><strong>Original upstream A7 III project README (preserved for reference)</strong></summary>
+
 # A7 III open-gate test kits (firmware 4.04)
 
 ## Kit 2 v14 (2026-11-28): open-gate tests and debug dump
@@ -356,3 +422,6 @@ On the first tester's camera, the service-mode login and `READ_HASP` worked (kit
 ## Licence and third-party code
 
 `windows/tools/third_party/sony-pmca-re` holds the unmodified USB transport files of [Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE), pinned by checksum (`PINNED.json`). The `CT1_usb_first_contact` scripts are the A7 IV / A7S III kits' guarded USB layer, copied unchanged (`PROVENANCE.json`). No Sony firmware file is included. Kit 1 carries only sizes and checksums. Kit 2's helper (`m3og_design.h`, and the twelve libraries built from it) carries the 4.04 contents of the three small tables it checks and changes: the sensor register list (5,496 bytes), two front-end records (1,344 bytes each) and two 8-byte timing rows, plus checksums of two code ranges and 16 pages.
+
+
+</details>
