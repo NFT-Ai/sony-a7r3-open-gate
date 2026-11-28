@@ -1,6 +1,6 @@
 # [ NFT-Ai // SONY A7R III // OPEN GATE LAB ]
 
-\`\`\`text
+```text
    .-------------------------------------------------------------------.
    |  _   _ _____ _____        _    ___   ____  _____   ___   ____      |
    | | \\ | |  ___|_   _|      / \\  |_ _| |  _ \\|___ / / _ \\ |  _ \\     |
@@ -11,7 +11,7 @@
    |          [ A7R III / OPEN GATE / FIRMWARE LAB ]                   |
    |             .:: SIGNAL FOUND :: READ ONLY ::.                    |
    '-------------------------------------------------------------------'
-\`\`\`
+```
 
 ```text
 [BOOT]  1990s underground terminal aesthetics // modern camera research
