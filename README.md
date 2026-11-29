@@ -23,6 +23,12 @@
 >
 > An underground community exploring Sony camera firmware, hidden capabilities, reverse engineering and open-gate video.
 
+### Sony A7R III — Firmware Research Progress
+
+![Sony A7R III firmware reverse-engineering research infographic](imagea.png)
+
+*Research summary through PR #6. The Unicorn harness executes selected original firmware functions; it is not a full camera emulator. Open Gate recording on A7R III has not been demonstrated.*
+
 ```text
 ╔════════════════════════════════════════════════════════════╗
 ║  00 // STATUS                                             ║
