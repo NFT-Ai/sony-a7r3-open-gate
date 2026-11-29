@@ -1,35 +1,71 @@
-# EKIPA.TV — community IRC
+# EKIPA.TV // UNDERGROUND CAMERA HACKING
 
-**Live IRC:** https://ekipa.tv/irc/  
-**Network:** EKIPA · **Server:** Ergo IRC 2.19.1 · **Web transport:** WebSocket through AWS CloudFront  
-**Community:** Sony camera firmware research, open-gate experiments and reverse engineering.
+\`\`\`text
+ /$$$$$$$$ /$$   /$$ /$$$$$$ /$$$$$$$   /$$$$$$        /$$$$$$$$ /$$    /$$
+| $$_____/| $$  /$$/|_  $$_/| $$__  $$ /$$__  $$      |__  $$__/| $$   | $$
+| $$      | $$ /$$/   | $$  | $$  \ $$| $$  \ $$         | $$   | $$   | $$
+| $$$$$   | $$$$$/    | $$  | $$$$$$$/| $$$$$$$$         | $$   |  $$ / $$/
+| $$__/   | $$  $$    | $$  | $$____/ | $$__  $$         | $$    \  $$ $$/ 
+| $$      | $$\  $$   | $$  | $$      | $$  | $$         | $$     \  $$$/  
+| $$$$$$$$| $$ \  $$ /$$$$$$| $$      | $$  | $$         | $$      \  $/   
+|________/|__/  \__/|______/|__/      |__/  |__/         |__/       \_/    
 
-## Join the chat
+                 1 9 9 4  —  2 0 2 6
+      [ UNDERGROUND ] [ REVERSE ENGINEERING ] [ IRC ]
+\`\`\`
 
-Open **https://ekipa.tv/irc/**, enter a nickname and press Enter. No account is required for ordinary channel chat. New visitors join **#lobby** automatically. The browser client uses a retro CRT-style text terminal (ASCII art, terminal commands, PL/EN interface).
+> **WE DON'T WAIT FOR FEATURES. WE FIND THEM.**
+>
+> Sony camera firmware research // hardware limits // hidden modes // experiments.
 
-| Channel | Purpose |
-| --- | --- |
-| `#lobby` | Waiting room and introductions (default) |
-| `#ekipa` | General community discussion |
-| `#a7r3-opengate` | Sony A7R III / open-gate discussion |
-| `#firmware` | Firmware analysis and reverse engineering |
+\`\`\`text
+[NET] EKIPA                 [STATUS] ONLINE
+[IRC] https://ekipa.tv/irc/
+[ENTRY] #lobby              [ACCESS] NICK ONLY
+[TOPIC] CAMERA HACKING / FIRMWARE / OPEN GATE
+\`\`\`
 
-**IRC commands:** `/list` to list channels, `/join #channel` to join or create a channel (subject to server policy), `/nick NewNick` to change nick, `/who` to show current channel users, `/help` for help, `/quit` to disconnect. The web client supports Tab completion of known channel names and current-channel nicknames. Custom channels are supported by the underlying IRC server; channels may be ephemeral unless registered or configured for persistence.
+## ENTER THE UNDERGROUND
 
-**History:** The Ergo server has SQLite-backed persistent channel history enabled, with a configured 30-day expiry and autoreplay of up to 50 messages on join. Persistence was tested across a server restart on `#ekipa`. History is channel-specific: a new `#lobby` or custom channel may have no earlier messages. Server retention is not a guarantee of indefinite archival.
+**[>>> JOIN EKIPA IRC <<<](https://ekipa.tv/irc/)**
 
-**AI bot:** `EKIPA-BOT` is planned for channel greetings, channel information and `!ai` questions; it is **not deployed yet**. Bot replies and automatic welcomes must not be mistaken for implemented functionality.
+Old-school IRC. No registration for regular chat. Pick a nick, enter \`#lobby\`, and talk to people who are actually taking cameras apart — in software.
 
-**Infrastructure:** Web frontend on ekipa.tv (dhosting); self-hosted Ergo IRC on AWS EC2; Nginx reverse proxy; CloudFront WSS endpoint. The website is not a Libera.Chat channel and does not require an external IRC web client. The public web interface is currently deployed independently of this firmware repository.
+\`\`\`text
+*** WELCOME TO EKIPA.TV
+*** /list                 show channels
+*** /join #a7r3-opengate  camera hacking discussion
+*** /join #firmware       firmware reverse engineering
+*** /join #ekipa          underground general chat
+*** /join #yourchannel    create / join your own channel
+*** TAB                   complete channel / nickname (web client)
+\`\`\`
 
----
+| CHANNEL | SIGNAL |
+| :--- | :--- |
+| \`#lobby\` | ENTRY POINT // waiting room |
+| \`#ekipa\` | UNDERGROUND // general |
+| \`#a7r3-opengate\` | CAMERA HACKING // open-gate research |
+| \`#firmware\` | BINARIES // reverse engineering |
 
-# Sony A7 III (ILCE-7M3) firmware research and open-gate test kits
+Messages are stored on the IRC server, with a configured 30-day retention window and up to 50 messages replayed when joining. Channels can be created through standard IRC commands. An AI-connected IRC bot is **planned**, not yet live.
 
-**Note:** The research and test kits documented below concern **Sony A7 III / ILCE-7M3 firmware 4.04**. The community channel named `#a7r3-opengate` is not evidence that those test kits target the A7R III.
+## CAMERA HACKING // THE REAL WORK
 
-# A7 III open-gate test kits (firmware 4.04)
+This repository documents **hands-on research into Sony A7 III (ILCE-7M3) firmware 4.04**: service-mode access, sensor readout, video timing, image pipeline registers, RAM-only test patches and attempts to unlock a taller / open-gate video frame.
+
+\`\`\`text
+[01] READ THE FIRMWARE
+[02] TRACE THE IMAGE PIPELINE
+[03] PATCH THE RUNNING CAMERA
+[04] CAPTURE THE RESULT
+[05] READ THE LOGS
+[06] REPEAT UNTIL THE HARDWARE TELLS THE TRUTH
+\`\`\`
+
+The tests are experimental. **Open-gate recording is not yet confirmed working.** Camera behavior, failed hypotheses, logs and the next test steps are documented below — including crashes, freezes and corrections to earlier interpretations.
+
+### FIELD NOTES // TEST KITS
 
 ## Kit 2 v14 (2026-11-28): open-gate tests and debug dump
 
