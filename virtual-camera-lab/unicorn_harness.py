@@ -46,6 +46,8 @@ FUN_0070b00c = 0x6fb00c     # buffer geometry descriptor builder
 FUN_0058ce9c = 0x57ce9c     # 0x1110 buffer object constructor (consumes config layout)
 FUN_0036838c = 0x35838c     # pure: returns a - c  (width padding)
 FUN_00573c20 = 0x563c20     # pure: returns *(byte*)(p+0x10) (hw-available flag)
+GET_PIC_ASPECT = 0x860290   # MprLibCore::GetPictureAspectForCodecDrv(VAspect, u8*)
+GET_PIC_SIZE   = 0x860364   # MprLibCore::GetPictureSize(VResolution, u16*, u16*)
 
 # Imported libc/C++ names dispatched by the PLT resolver (see _resolve_plt):
 NEW_NAMES = {"_Znwj", "_Znaj", "_ZnwjRKSt9nothrow_t", "_ZnajRKSt9nothrow_t"}
@@ -438,6 +440,46 @@ def run_config_object(h):
     return ok
 
 
+def run_codec_aspect(h):
+    """Experiment G3 (ETAP 5): execute the REAL video->codec aspect choke point for EVERY
+    VAspect value and confirm it can never emit a 3:2 (or any non-{4:3,16:9}) picture aspect
+    to the codec driver.
+
+    MprLibCore::GetPictureAspectForCodecDrv(VAspect v, u8* out):
+        v==0 (4:3)  -> *out = 2
+        v==1 (16:9) -> *out = 3
+        else        -> *out = 0        (HYBRID=2, 15:9=3, and any injected value)
+    This function is the ONLY source of the codec driver's picture aspect: its sole callers
+    are MprLibCore::EncOpen and MprLibCore::EncStart (the encoder entry points). So whatever
+    a sensor/service path sets upstream, the encoder is only ever told 2 (4:3) or 3 (16:9).
+    """
+    print("== Test 5 (ETAP 5): video->codec aspect choke, real GetPictureAspectForCodecDrv ==")
+    uc = h.uc
+    OUT = SCRATCH + 0x40000
+    expected = {0: 2, 1: 3, 2: 0, 3: 0, 0xff: 0, 100: 0, 7: 0}
+    ok = True
+    for v, exp in expected.items():
+        uc.mem_write(OUT, b"\xee")                     # poison, must be overwritten
+        ret = h.call(GET_PIC_ASPECT, [v, OUT])
+        got = uc.mem_read(OUT, 1)[0]
+        good = (ret == 1 and got == exp)
+        ok &= good
+        label = {0: "4:3", 1: "16:9", 2: "HYBRID", 3: "15:9"}.get(v, f"val{v}")
+        print(f"   VAspect {v:<3} ({label:<6}) -> codec_aspect={got} (exp {exp}) "
+              f"[{'ok' if good else 'MISMATCH'}]")
+    # the codec-aspect code 2 or 3 only; never a 4th code for 3:2
+    codes = set()
+    for v in range(0, 8):
+        uc.mem_write(OUT, b"\xee")
+        h.call(GET_PIC_ASPECT, [v, OUT]); codes.add(uc.mem_read(OUT, 1)[0])
+    only_known = codes <= {0, 2, 3}
+    ok &= only_known
+    print(f"   codec-aspect codes observed over VAspect 0..7: {sorted(codes)} "
+          f"(subset of {{0,2,3}}: {only_known}) -> no 3:2 code exists")
+    print(f"   result: {'PASS' if ok else 'FAIL'}\n")
+    return ok
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit("usage: unicorn_harness.py /path/to/libmpr.so")
@@ -446,7 +488,8 @@ def main():
           f"heap@0x{HEAP_BASE:x}, strict return checking ON\n")
     results = {}
     for name, fn in (("fps", run_fps), ("setbase", run_setbase),
-                     ("geometry", run_geometry), ("config", run_config_object)):
+                     ("geometry", run_geometry), ("config", run_config_object),
+                     ("codec_aspect", run_codec_aspect)):
         try:
             results[name] = fn(h)
         except EmuError as e:
