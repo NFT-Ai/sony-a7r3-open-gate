@@ -11,3 +11,9 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Local camera dumps and extracted system data; publish reports and tools only.
+analysis/
+camera_private/
+.venv-analysis/
+.venv-extfs/
