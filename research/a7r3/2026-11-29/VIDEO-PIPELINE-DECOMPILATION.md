@@ -53,34 +53,63 @@ Region ~`0x891db0` zawiera m.in. pary: **7952×4472** (16:9 pełnej szerokości)
 **Wniosek:** `SetMovieRecMode` nie ogranicza wysokości — przekazuje **id trybu** do dyspozytora
 `FUN_005431ba`. To id selekcjonuje konfigurację (dane z tablic), nie zawiera wymiarów.
 
-## 4. `MRecFltMgr_bni::SetBaseRecBufInitParam` — POTWIERDZONE (dekompilacja) ⭐
+## 4. `MRecFltMgr_bni::SetBaseRecBufInitParam` — POTWIERDZONE (dekompilacja + emulacja) ⭐
 
-@ ELF `0x3e952c`. Sygnatura: `(RecLineInfo* p1, MovieRecConvParam* p2, ContentType p4, BaseRecBufferInitParam* p5)`.
-Logika (uproszczona z pseudokodu):
+> **KOREKTA (2026-11-29, później tego dnia).** Wcześniejsza wersja tego punktu twierdziła, że
+> `+0x24`/`+0x28` to „aktywne bajty linii / odstęp linii" i że funkcja ta ustawia **wysokość**
+> bufora (analogia do writer-a ZV-E10). **To było błędne.** Dekompilacja funkcji pomocniczej
+> `FUN_0071dc00` i **wykonanie na żywo w emulatorze** (patrz [H1-H2-OPEN-GATE.md](H1-H2-OPEN-GATE.md)
+> i `virtual-camera-lab/unicorn_harness.py`) dowodzą, że ta funkcja ustawia **KLATKAŻ (fps)**,
+> nie wysokość obrazu. Poniżej wersja poprawiona.
+
+Symbol ELF (`is`): `0x3d952c` (Ghidra = ELF + `0x10000`, czyli `0x3e952c` w projekcie Ghidra —
+rozbieżność image-base, nie dwie różne funkcje). Sygnatura:
+`(RecLib_RecLineInfo* p1, MovieRecorder::MovieRecConvParam* p2, MPR::ContentType p4, BaseRecBufferFilter::BaseRecBufferInitParam* p5)`.
+Pełny pseudokod (jedyne zapisy do `p5` w całej funkcji to `+0x24` i `+0x28`):
 
 ```c
-for (i=0; i < p1[0]; i++) {            // tablica RecLineInfo, krok 0x88 B (0x22 int)
+for (i=0; i < p1[0]; i++) {            // RecLineInfo, krok 0x88 B (0x22 int)
     if (p1[2] == p4) {                 // dopasuj ContentType
-        iVar8 = p1[1];                 // indeks trybu
-        cVar7 = p1[7];                 // flaga
-        cVar5 = p1[0x1d byte];         // flaga
+        iVar8 = p1[1];                 // indeks wiersza MovieRecConvParam
+        cVar7 = (char)p1[7];           // flaga @+0x1c  (tryb S&Q / HFR?)
+        cVar5 = *(char*)(p1 + 0x1d);   // flaga @+0x1d
     }
     p1 += 0x22;
 }
-p2 = iVar8*0x14c + p2;                  // MovieRecConvParam, krok 0x14c B (332)
-uVar1 = FUN_0071dc00(*(p2+0x74));      // wartość linii z pola +0x74
-uVar6 = (cVar7 && !cVar5) ? *(u16*)(p2+0xb8) : uVar1;  // alternatywna wartość +0xb8
-*(p5+0x24) = uVar1;                    // -> bufor: aktywne bajty/linie
-*(p5+0x28) = uVar6;                    // -> bufor: linie/odstęp
+p2 = iVar8*0x14c + p2;                 // MovieRecConvParam, krok 0x14c B (332)
+uVar1 = FUN_0071dc00(*(p2+0x74));      // FPS z indeksu fps w polu +0x74
+uVar6 = (cVar7 && !cVar5) ? *(u16*)(p2+0xb8) : uVar1;  // alternatywny FPS (+0xb8)
+*(p5+0x24) = uVar1;                    // -> bufor: KLATKAŻ nagrywania (record fps)
+*(p5+0x28) = uVar6;                    // -> bufor: alternatywny FPS (ujęcie S&Q)
 ```
 
-**Znaczenie (kluczowe dla open-gate):** parametry linii bufora nagrywania (`+0x24`, `+0x28`
-struktury `BaseRecBufferInitParam`) są **ustawiane z tablicy `MovieRecConvParam` (krok 0x14c)**,
-pól `+0x74` oraz `+0xb8`, wybieranych flagami z `RecLineInfo`. Wysokość bufora jest więc
-**sterowana danymi tablic**, nie zahardkodowana w tej funkcji.
+Kluczowa funkcja pomocnicza — **POTWIERDZONE, że to tablica klatkażu**:
 
-Wg publicznej analizy ZV-E10 offsety writer-a AIF/RdcW0 to `+0x24`=aktywne bajty linii,
-`+0x28`=odstęp linii — zgodne z zapisami tutaj (PRAWDOPODOBNE, do potwierdzenia na A7R III).
+```c
+FUN_0071dc00(idx):   // @ ELF 0x70dc00
+    if (idx < 10) return fps_table[idx];   // fps_table @ ELF 0xaa6334
+    else          return 30;               // 0x1e
+// fps_table = { 24, 24, 25, 30, 50, 60, 100, 120, 200, 240 }  <- odczytane z bajtów pliku
+```
+
+`{24,25,30,50,60}` to standardowe klatkaże wideo; `{100,120,200,240}` to tryby S&Q
+(high-frame-rate). Domyślne `30` dla indeksu ≥ 10.
+
+**Znaczenie (poprawione):** `SetBaseRecBufInitParam` wypełnia **pola klatkażu**
+`BaseRecBufferInitParam` (`+0x24` = fps nagrywania, `+0x28` = alternatywny/S&Q fps ujęcia),
+wybierając je z tablicy `MovieRecConvParam` (pole `+0x74` = indeks fps; `+0xb8` = alternatywny
+fps u16) i flag z `RecLineInfo`. **Ta funkcja NIE ustawia wysokości/geometrii obrazu.**
+Geometria (wysokość) jest składana w wywołującym `FUN_003e4628` z pól **obiektu konfiguracji
+w runtime** (`*(this+0x14)`: m.in. +0xa0, +0xb0, +0x150, +0x290, +0x30), przez
+`operator_new(0x1110)` + `FUN_0058ce9c(obj, 0xd, ...)` — czyli wartości wysokości **nie są
+statyczną tablicą**, lecz zależą od stanu runtime (stąd potrzeba emulatora do ich odczytu).
+
+**Weryfikacja emulacyjna (POTWIERDZONE wykonaniem):** `virtual-camera-lab/unicorn_harness.py`
+ładuje realny `libmpr.so` do Unicorn i uruchamia obie funkcje. Wyniki zgodne z pseudokodem:
+`FUN_0071dc00(0..9)` → `{24,24,25,30,50,60,100,120,200,240}`, `(≥10)` → 30;
+`SetBaseRecBufInitParam`: (fps_idx=3, bez flag) → `+0x24=30, +0x28=30`;
+(fps_idx=0, flag7=1, flag5=0, alt=120) → `+0x24=24, +0x28=120` (record 24p / ujęcie 120 S&Q);
+(flag5=1) → alternatywny maskowany do record.
 
 ## 4a. `senser_*` w `libObj.so` = cykl życia, NIE geometria — POTWIERDZONE (dekompilacja)
 

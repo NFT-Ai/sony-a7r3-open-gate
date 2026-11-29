@@ -33,11 +33,28 @@ This initial version:
 
 - [x] Phase 0: offline flash inventory, ELF identification, tests
 - [ ] Phase 1: validated partition extraction and filesystem inventory (read-only)
-- [ ] Phase 2: library dependency/symbol map; Ghidra optional
-- [ ] Phase 3: select a single function and determine ABI/dependencies
-- [ ] Phase 4: controlled Unicorn/QEMU execution with hardware stubs and trace logs
+- [x] Phase 2: library dependency/symbol map; Ghidra optional (see `research/a7r3/2026-11-29/`)
+- [x] Phase 3: select single functions and determine ABI/dependencies
+      (`FUN_0071dc00`, `SetBaseRecBufInitParam` — ABI resolved, Ghidra=ELF+0x10000)
+- [~] Phase 4: controlled Unicorn execution with stubs + trace — **WORKING** for the two
+      functions above (`unicorn_harness.py`, `tests/test_harness.py`); geometry path next
 - [ ] Phase 5: synthetic sensor model and differential tests
 - [ ] Phase 6: hardware validation only with separate explicit approval
+
+### Phase 4 harness (component execution of real firmware)
+
+```bash
+# libmpr.so is proprietary and NOT committed — supply the local extraction path:
+pip install unicorn capstone
+python3 virtual-camera-lab/unicorn_harness.py /path/to/libmpr.so
+python3 -m unittest discover -s virtual-camera-lab/tests -v   # harness tests skip if lib absent
+```
+
+Runs genuine ARM Thumb code from `libmpr.so` to *observe* what the firmware computes. Confirmed
+by execution: the fps table `{24,24,25,30,50,60,100,120,200,240}` and that
+`SetBaseRecBufInitParam` sets **frame rate** (record + S&Q), not image height. See
+`research/a7r3/2026-11-29/H1-H2-OPEN-GATE.md`. This is still not a camera emulator and proves
+nothing about on-sensor timing or encoder stability.
 
 ## Safety and provenance
 
