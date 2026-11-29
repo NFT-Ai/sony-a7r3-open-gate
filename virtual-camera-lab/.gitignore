@@ -1,0 +1,9 @@
+output/
+__pycache__/
+*.pyc
+*.img
+*.bin
+*.dump
+*.raw
+*.so
+nflasha
