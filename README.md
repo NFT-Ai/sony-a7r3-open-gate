@@ -1,4 +1,4 @@
-# (c) Mariusz Mario Zdanowski
+(c) Mariusz Mario Zdanowski
 
 [![UNDERGROUND](https://img.shields.io/badge/UNDERGROUND-ONLINE-00ff66?style=for-the-badge&labelColor=050505)](https://ekipa.tv/irc/)
 ![CAMERA HACKING](https://img.shields.io/badge/CAMERA-HACKING-ff00c8?style=for-the-badge&labelColor=050505)
