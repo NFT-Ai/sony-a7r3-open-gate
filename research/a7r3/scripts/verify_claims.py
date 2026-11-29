@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# ==========================================================================
+# OPIS PO POLSKU
+# --------------------------------------------------------------------------
+# ETAP 1 — niezalezny, reprodukowalny audyt twierdzen z PR #5-#8.
+# Czyta surowe binaria (av-cam.bin, libmpr.so) i sprawdza KAZDE nosne
+# twierdzenie na poziomie bajtow; drukuje tabele PASS/FAIL (20/20).
+# Aparat nietkniety, pliki tylko do odczytu, firmware niemodyfikowany.
+# Uruchomienie: python3 verify_claims.py --avcam <av-cam.bin> --libmpr <libmpr.so>
+# ==========================================================================
 """
 ETAP 1 — independent, reproducible verification of claims from PR #5-#8.
 

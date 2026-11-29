@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+# ==========================================================================
+# OPIS PO POLSKU
+# --------------------------------------------------------------------------
+# ETAP 3 — weryfikator sciezki konsumenta aspektu w libmpr.so (6/6).
+# Dowodzi ASYMETRII miedzy aspektem zdjec a wideo, ktora lokalizuje blokade OG:
+# F1: enum zdjec MPR::SAspect ZAWIERA 3:2 (CnvStillAspect @0x8561bc).
+# F2: enum wideo MPR::VAspect NIE zawiera 3:2 (CnvVideoAspect @0x857a8c):
+#     {4:3,16:9,HYBRID,15:9,INVALID,Unknown} — brak 3:2.
+# F3: przekaz wideo->kodek mapuje TYLKO 4:3 i 16:9 (GetPictureAspectForCodecDrv
+#     @0x860290): v==0 -> 2, v==1 -> 3, reszta -> 0. Nigdy 3:2.
+# Wniosek: sensor czyta 3:2, ale tylko dla zdjec; tor wideo nie zna 3:2.
+# Uruchomienie: python3 verify_etap3.py --libmpr <libmpr.so>
+# ==========================================================================
 """
 ETAP 3 — reproducible verifier of the aspect-ratio consumer path in libmpr.so.
 

@@ -1,3 +1,17 @@
+# ==========================================================================
+# OPIS PO POLSKU
+# --------------------------------------------------------------------------
+# Testy harnessu emulacyjnego (Unicorn) — wykonuja PRAWDZIWY kod firmware libmpr.so.
+# Pomijane automatycznie, gdy brak unicorn/capstone lub libmpr.so (plik zastrzezony).
+# Pokrycie:
+#   test_1 fps_lookup           — tablica klatkazu.
+#   test_2 setbase_is_framerate — SetBaseRecBufInitParam ustawia fps, nie wysokosc.
+#   test_3 geometry_no_height_cap — realny FUN_0070b00c przyjmuje KAZDA wysokosc,
+#                                   wlacznie z pelnym 3:2 (5304 linie); bufor nie blokuje.
+#   test_4 config_fields_to_geometry — pola konfiguracji wplywaja do buildera geometrii.
+#   test_5 bad_call_is_reported — zly wywolanie = ERROR (wartownik), nie ciche przejscie.
+#   test_6 codec_aspect_never_3_2 — choke wideo->kodek emituje tylko {0,2,3}, nigdy 3:2.
+# ==========================================================================
 """
 Phase 4 harness tests. These execute REAL libmpr.so firmware code in Unicorn.
 

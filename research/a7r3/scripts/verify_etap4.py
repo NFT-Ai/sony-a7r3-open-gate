@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+# ==========================================================================
+# OPIS PO POLSKU
+# --------------------------------------------------------------------------
+# ETAP 4 — weryfikator mapy ROZDZIELCZOSCI wideo w libmpr.so (5/5).
+# Sprawdza, czy wniosek ETAP 3 ma obejscie przez enumeracje rozdzielczosci. Nie ma.
+# G1: GetPictureSize @0x860364 wylicza ograniczony zbior 13 rozdzielczosci wideo
+#     (cmp r0,0xc; bhi -> invalid resolution).
+# G2: maksimum to 3840x2160 (4K 16:9) — kodowania mov.w 3840/2160 obecne.
+# G3: brak hi-res 3:2/4:3 — kodowania 2560 (4K 3:2) i 2880 (4K 4:3) NIEOBECNE,
+#     mimo ze tablica sensora (ETAP 2) niesie 3840x2560 i 3840x2880.
+# Blokada OG trzyma sie na OBU osiach: aspektu i rozdzielczosci.
+# Uruchomienie: python3 verify_etap4.py --libmpr <libmpr.so>
+# ==========================================================================
 """
 ETAP 4 — reproducible verifier of the VIDEO resolution map in libmpr.so.
 

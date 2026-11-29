@@ -1,3 +1,12 @@
+# ==========================================================================
+# OPIS PO POLSKU
+# --------------------------------------------------------------------------
+# Testy integralnosci kopiowania zakresu bajtow (extract_nflasha.copy_range).
+# Bez aparatu, bez fixtur firmware, bez sieci.
+# test_exact_range_and_original_preserved — kopia = dokladny zakres, SHA-256 zgodny,
+#                                           plik zrodlowy nienaruszony.
+# test_refuses_existing_destination — odmawia nadpisania istniejacego celu.
+# ==========================================================================
 """Small integrity regressions; no camera, firmware fixtures or network needed."""
 import hashlib
 import tempfile

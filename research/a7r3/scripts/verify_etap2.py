@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+# ==========================================================================
+# OPIS PO POLSKU
+# --------------------------------------------------------------------------
+# ETAP 2 — bajtowy weryfikator struktur geometrii w av-cam.bin (16/16).
+# E1: tablica trybow @0x63dd3140 = rekordy 24-bajtowe; rekord OG 3:2 3240x2160
+#     ma flag==1, TAKI SAM jak 16:9 4K 3840x2160 (flag = klasa 4K, nie bramka OG).
+# E2: tablica sensora @0x63e57db0 = grupy 4 par (W,H) [16:9,4:3,3:2,1:1];
+#     pelny odczyt 3:2 = 7952x5304 == Open Gate (rowny 16:9 7952x4472).
+# E3: obszar @0x637b15f4 to KOD (akcesory Thumb), nie tablica timingu (korekta H5).
+# Uruchomienie: python3 verify_etap2.py --avcam <av-cam.bin>
+# ==========================================================================
 """
 ETAP 2 — reproducible, byte-level verifier of the geometry structures in av-cam.bin.
 

@@ -1,4 +1,18 @@
 #!/usr/bin/env python3
+# ==========================================================================
+# OPIS PO POLSKU
+# --------------------------------------------------------------------------
+# ETAP 5 — weryfikator, ze choke point jest JEDYNYM zrodlem aspektu kodeka (3/3).
+# Statycznie (bez zaleznosci):
+# D1: GetPictureAspectForCodecDrv @0x860290 ma DOKLADNIE 2 callery
+#     (skan wszystkich instrukcji Thumb BL/BLX w segmencie wykonywalnym).
+# D2: oba callery sa w EncOpen (@0x860768) i EncStart (@0x8609a8) — jedyne wejscia
+#     enkodera; kazde kodowanie bierze aspekt z funkcji emitujacej tylko 4:3/16:9.
+# Dynamicznie (gdy dostepne unicorn + libmpr.so):
+# D3: wykonanie PRAWDZIWEJ funkcji dla VAspect 0..7 daje kody kodeka ⊆ {0,2,3} —
+#     nigdy kodu 3:2. Statyka i dynamika daja ten sam wynik.
+# Uruchomienie: python3 verify_etap5.py --libmpr <libmpr.so>
+# ==========================================================================
 """
 ETAP 5 — reproducible verifier that the aspect choke is the SOLE source of the codec
 driver's picture aspect, reached only through the encoder entry points.
