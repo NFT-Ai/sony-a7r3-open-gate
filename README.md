@@ -1,3 +1,34 @@
+# EKIPA.TV — community IRC
+
+**Live IRC:** https://ekipa.tv/irc/  
+**Network:** EKIPA · **Server:** Ergo IRC 2.19.1 · **Web transport:** WebSocket through AWS CloudFront  
+**Community:** Sony camera firmware research, open-gate experiments and reverse engineering.
+
+## Join the chat
+
+Open **https://ekipa.tv/irc/**, enter a nickname and press Enter. No account is required for ordinary channel chat. New visitors join **#lobby** automatically. The browser client uses a retro CRT-style text terminal (ASCII art, terminal commands, PL/EN interface).
+
+| Channel | Purpose |
+| --- | --- |
+| `#lobby` | Waiting room and introductions (default) |
+| `#ekipa` | General community discussion |
+| `#a7r3-opengate` | Sony A7R III / open-gate discussion |
+| `#firmware` | Firmware analysis and reverse engineering |
+
+**IRC commands:** `/list` to list channels, `/join #channel` to join or create a channel (subject to server policy), `/nick NewNick` to change nick, `/who` to show current channel users, `/help` for help, `/quit` to disconnect. The web client supports Tab completion of known channel names and current-channel nicknames. Custom channels are supported by the underlying IRC server; channels may be ephemeral unless registered or configured for persistence.
+
+**History:** The Ergo server has SQLite-backed persistent channel history enabled, with a configured 30-day expiry and autoreplay of up to 50 messages on join. Persistence was tested across a server restart on `#ekipa`. History is channel-specific: a new `#lobby` or custom channel may have no earlier messages. Server retention is not a guarantee of indefinite archival.
+
+**AI bot:** `EKIPA-BOT` is planned for channel greetings, channel information and `!ai` questions; it is **not deployed yet**. Bot replies and automatic welcomes must not be mistaken for implemented functionality.
+
+**Infrastructure:** Web frontend on ekipa.tv (dhosting); self-hosted Ergo IRC on AWS EC2; Nginx reverse proxy; CloudFront WSS endpoint. The website is not a Libera.Chat channel and does not require an external IRC web client. The public web interface is currently deployed independently of this firmware repository.
+
+---
+
+# Sony A7 III (ILCE-7M3) firmware research and open-gate test kits
+
+**Note:** The research and test kits documented below concern **Sony A7 III / ILCE-7M3 firmware 4.04**. The community channel named `#a7r3-opengate` is not evidence that those test kits target the A7R III.
+
 # A7 III open-gate test kits (firmware 4.04)
 
 ## Kit 2 v14 (2026-11-28): open-gate tests and debug dump
