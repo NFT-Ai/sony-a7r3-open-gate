@@ -35,3 +35,7 @@ Keep README visually **demoscene / underground**: ASCII-art headings inside fenc
 3. Make small commits; run relevant checks.
 4. Report files changed, tests executed and what remains unverified.
 5. Prefer actual code over speculative explanations.
+
+## SONY VIRTUAL CAMERA LAB
+
+See `virtual-camera-lab/README.md` and `virtual-camera-lab/lab.py`. Phase 0 has read-only dump/ELF inventory and unit tests. Do not claim full emulation or validated camera experiments. Continue in stages, test before commits, never upload the 1.95 GB proprietary flash dump. The local dump is expected at `/Users/mario/Sony-PMCA-RE/nflasha`, but this path has not been verified from Codex's environment.
