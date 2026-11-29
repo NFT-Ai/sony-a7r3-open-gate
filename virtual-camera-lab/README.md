@@ -51,10 +51,17 @@ python3 -m unittest discover -s virtual-camera-lab/tests -v   # harness tests sk
 ```
 
 Runs genuine ARM Thumb code from `libmpr.so` to *observe* what the firmware computes. Confirmed
-by execution: the fps table `{24,24,25,30,50,60,100,120,200,240}` and that
-`SetBaseRecBufInitParam` sets **frame rate** (record + S&Q), not image height. See
-`research/a7r3/2026-11-29/H1-H2-OPEN-GATE.md`. This is still not a camera emulator and proves
-nothing about on-sensor timing or encoder stability.
+by execution: the fps table `{24,24,25,30,50,60,100,120,200,240}`; that `SetBaseRecBufInitParam`
+sets **frame rate** (record + S&Q), not image height; and that the real buffer-geometry builder
+`FUN_0070b00c` accepts every height incl. full-sensor 3:2 (`7952×5304`) with **no height/aspect
+cap** (`config this+0x14`: `+0xa0`=width, `+0xa8`=height). See
+`research/a7r3/2026-11-29/H1-H2-OPEN-GATE.md` and `GEOMETRY-PIPELINE.md`.
+
+The harness has a PLT/GOT resolver (operator new/memcpy/memset emulated, other imports stubbed)
+and **strict return/error checking**: a call counts as clean only if it reaches the return
+sentinel with no fault and within the instruction budget — faults are reported, never silently
+treated as returns. This is still not a camera emulator and proves nothing about on-sensor timing
+or encoder stability.
 
 ## Safety and provenance
 
