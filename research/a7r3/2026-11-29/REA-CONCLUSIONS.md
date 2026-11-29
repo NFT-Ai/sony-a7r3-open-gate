@@ -24,15 +24,15 @@ ustalenia z analizy statycznej lokalnych kopii plików.
 
 ## Stan narzędzia REA w tym środowisku
 
-- Rejestracja MCP działa; **żaden silnik dekompilacji nie jest skonfigurowany lokalnie**.
-  `open_binary` + `binary_overview` odrzucone: Ghidra (brak `GHIDRA_INSTALL_DIR`), Hopper (brak
-  launchera), IDA (brak `REA_IDA_MCP_CONFIG`), Kuna (brak `REA_KUNA_COMMAND`). Rizin (`ENOENT`,
-  brak `REA_RIZIN_COMMAND`/PATH).
-- **Działa teraz:** inwentarz statyczny — eksporty/symbole/zależności ELF (REA
-  `inspect-native-exports` oraz lokalne `nm`/`strings`). To daje kandydatów do analizy,
-  **nie** zweryfikowane adresy RAM ani osiągalność funkcji.
-- **Potrzebne do głębszej analizy (dekompilacja, śledzenie funkcji, xref):** ustawić
-  **Ghidra 12.2+** (`GHIDRA_INSTALL_DIR`) albo inny zgodny silnik, potem powtórzyć `open_binary`.
+- **Początkowo** żaden silnik dekompilacji nie był skonfigurowany (`open_binary`+`binary_overview`
+  → `provider_unavailable`; brak Ghidra/IDA/Hopper/Kuna/Rizin).
+- **Rozwiązane w tej sesji:** zainstalowano **Ghidra 12.2**, **Rizin 0.9.1** i **JDK 25**, oraz
+  wpięto je do rejestracji MCP REA (`~/.claude.json`). Szczegóły i ścieżki:
+  [ENGINES-SETUP.md](ENGINES-SETUP.md). Test headless Ghidry: `Import succeeded`.
+  Narzędzia REA użyją silników **po restarcie** serwera MCP; w tej sesji dekompilację prowadzono
+  bezpośrednio przez Ghidrę/Rizin (CLI).
+- **Pierwsze wyniki dekompilacji** `libsencore.so` i ocena przenośności metod Open Gate z
+  A7 III/A7 IV: [PORTABILITY-FROM-A7III-A7IV.md](PORTABILITY-FROM-A7III-A7IV.md).
 
 ## Ustalenia techniczne
 
