@@ -83,6 +83,8 @@ We want to investigate what Sony cameras can actually do beyond their stock firm
 
 **These are research goals, not completed achievements.** No specific camera modification is claimed to work.
 
+[A7R III // offline system inventory — 2026-11-29](research/a7r3/2026-11-29/REPORT.md): verified dump copy and extracted files; open gate and 10-bit remain unverified.
+
 ```text
 ╔════════════════════════════════════════════════════════════╗
 ║  03 // ROADMAP                                            ║

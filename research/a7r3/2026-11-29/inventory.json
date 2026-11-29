@@ -1,0 +1,346 @@
+{
+  "date": "2026-11-29",
+  "model_user_confirmed": "ILCE-7RM3",
+  "firmware_menu_version": "unconfirmed",
+  "original_image_bytes": 1954545664,
+  "original_image_sha256": "6b1e4ffad41c500c677d96b895769bd2179bd86f727cf73cbb1e90dc22d609dc",
+  "snapshot_verified": true,
+  "header_id": "82461.00",
+  "record_count_hypothesis": 30,
+  "partitions": [
+    {
+      "record": 1,
+      "offset": 65536,
+      "size": 8323072,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 8323072,
+      "extracted_file_count": 7,
+      "filesystem": "FAT12"
+    },
+    {
+      "record": 2,
+      "offset": 8388608,
+      "size": 20971520,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 20971520,
+      "extracted_file_count": 19,
+      "filesystem": "FAT12"
+    },
+    {
+      "record": 3,
+      "offset": 29360128,
+      "size": 50331648,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 33310720,
+      "extracted_file_count": 13,
+      "filesystem": "FAT12"
+    },
+    {
+      "record": 4,
+      "offset": 79691776,
+      "size": 12582912,
+      "word2_unknown": 0,
+      "word3_unknown": 4294967295,
+      "filesystem": "unidentified (CMMe prefix)"
+    },
+    {
+      "record": 5,
+      "offset": 92274688,
+      "size": 62914560,
+      "word2_unknown": 2,
+      "word3_unknown": 4294967295,
+      "filesystem": "unidentified (WBI1 prefix)"
+    },
+    {
+      "record": 6,
+      "offset": 155189248,
+      "size": 16777216,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 16777216,
+      "extracted_file_count": 0,
+      "filesystem": "FAT12"
+    },
+    {
+      "record": 7,
+      "offset": 171966464,
+      "size": 8388608,
+      "word2_unknown": 0,
+      "word3_unknown": 4294967295,
+      "filesystem": "ext2"
+    },
+    {
+      "record": 8,
+      "offset": 180355072,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 9,
+      "offset": 180355072,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 10,
+      "offset": 180355072,
+      "size": 12582912,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 12582912,
+      "extracted_file_count": 10,
+      "filesystem": "FAT12"
+    },
+    {
+      "record": 11,
+      "offset": 192937984,
+      "size": 524288000,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 524288000,
+      "extracted_file_count": 0,
+      "filesystem": "FAT16"
+    },
+    {
+      "record": 12,
+      "offset": 717225984,
+      "size": 41943040,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 41943040,
+      "extracted_file_count": 0,
+      "filesystem": "FAT12"
+    },
+    {
+      "record": 13,
+      "offset": 759169024,
+      "size": 4194304,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 4194304,
+      "extracted_file_count": 1,
+      "filesystem": "FAT12"
+    },
+    {
+      "record": 14,
+      "offset": 763363328,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 15,
+      "offset": 763363328,
+      "size": 314572800,
+      "word2_unknown": 0,
+      "word3_unknown": 4294967295,
+      "filesystem": "ext2"
+    },
+    {
+      "record": 16,
+      "offset": 1077936128,
+      "size": 146800640,
+      "word2_unknown": 0,
+      "word3_unknown": 4294967295,
+      "filesystem": "unidentified"
+    },
+    {
+      "record": 17,
+      "offset": 1224736768,
+      "size": 104857600,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 104857600,
+      "extracted_file_count": 0,
+      "filesystem": "FAT16"
+    },
+    {
+      "record": 18,
+      "offset": 1329594368,
+      "size": 20971520,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "fat_volume_bytes": 20971520,
+      "extracted_file_count": 57,
+      "filesystem": "FAT12"
+    },
+    {
+      "record": 19,
+      "offset": 1350565888,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 20,
+      "offset": 1350565888,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 21,
+      "offset": 1350565888,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 22,
+      "offset": 1350565888,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 23,
+      "offset": 1350565888,
+      "size": 2097152,
+      "word2_unknown": 1,
+      "word3_unknown": 4294967295,
+      "filesystem": "MBR with FAT12 at relative offset 512"
+    },
+    {
+      "record": 24,
+      "offset": 1352663040,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 25,
+      "offset": 1352663040,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 26,
+      "offset": 1352663040,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 27,
+      "offset": 1352663040,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 28,
+      "offset": 1352663040,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 29,
+      "offset": 1352663040,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    },
+    {
+      "record": 30,
+      "offset": 1352663040,
+      "size": 0,
+      "word2_unknown": 0,
+      "word3_unknown": 0
+    }
+  ],
+  "fat_extraction": {
+    "volumes": 10,
+    "regular_files": 107,
+    "errors": 0
+  },
+  "ext_extractions": {
+    "record-07-complete": {
+      "regular_files": 131,
+      "symlinks_metadata_only": 85,
+      "errors": 0,
+      "host_name_collisions": 10,
+      "image_hash_unchanged": true
+    },
+    "record-15": {
+      "regular_files": 751,
+      "symlinks_metadata_only": 40,
+      "errors": 0,
+      "host_name_collisions": 0,
+      "image_hash_unchanged": true
+    },
+    "record-03-initrd": {
+      "regular_files": 17,
+      "symlinks_metadata_only": 21,
+      "errors": 0,
+      "host_name_collisions": 0,
+      "image_hash_unchanged": true
+    }
+  },
+  "selected_binaries": [
+    {
+      "record": "record-03",
+      "path": "/av-cam.bin",
+      "bytes": 18268416,
+      "sha256": "35e3ff3f931fa725928ab8c7493d4b9842e1f90c3fa7b90ab4e23274256dd800",
+      "matches_inherited_a7iii_404_manifest": false
+    },
+    {
+      "record": "record-15",
+      "path": "/lib/libmpr.so",
+      "bytes": 12527948,
+      "sha256": "cc79c1cffb01b73fc206f2f4da7f6ae6ec5dfe322844fed6d67664fbe6195a12"
+    },
+    {
+      "record": "record-15",
+      "path": "/lib/libObj.so",
+      "bytes": 19483804,
+      "sha256": "94ce6ec47c2b394aa1a4f781bfb3e9ec3337f6a2b8558fa025f42e87b2dda19b"
+    },
+    {
+      "record": "record-15",
+      "path": "/lib/libsencore.so",
+      "bytes": 337068,
+      "sha256": "829c782a56e724f3d414838b61efc4bea19c6733f44991aa114f0ca611bdc383",
+      "matches_inherited_a7iii_404_manifest": false
+    },
+    {
+      "record": "record-15",
+      "path": "/lib/libJiritsu.so",
+      "bytes": 151380,
+      "sha256": "27cac868ea697ab321d9b4f0ace9a57f45ababb3b576e18f4e5823f9a67668ca",
+      "matches_inherited_a7iii_404_manifest": false
+    },
+    {
+      "record": "record-15",
+      "path": "/codec/vcd_firmware.bin",
+      "bytes": 5445340,
+      "sha256": "18b06ba859d7849c702b3d77c9e86c9141f29b70c0989aa036758dc8f1c09cb2",
+      "matches_inherited_a7iii_404_manifest": true
+    },
+    {
+      "record": "record-15",
+      "path": "/codec/bni_firmware.bin",
+      "bytes": 668640,
+      "sha256": "40d75531c3bff98ec830b52e8bb923240bbcbe16787712b6636aa34d9894265c"
+    },
+    {
+      "record": "record-15",
+      "path": "/codec/bnl_firmware.bin",
+      "bytes": 1433236,
+      "sha256": "9978a317a56f9289d2508c3002854997b0b8cef23de99036f5ee57ac9ddfa3f6"
+    }
+  ],
+  "unmapped_tail": {
+    "offset": 1352663040,
+    "size": 601882624,
+    "preserved_in": "nflasha.bin"
+  },
+  "reference_kit": "ILCE-7M3 4.04; incompatible model, not an A7R III kit"
+}
