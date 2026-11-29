@@ -1,6 +1,12 @@
 # EKIPA.TV // UNDERGROUND CAMERA HACKING
 
-\`\`\`text
+[![UNDERGROUND](https://img.shields.io/badge/UNDERGROUND-ONLINE-00ff66?style=for-the-badge&labelColor=050505)](https://ekipa.tv/irc/)
+![CAMERA HACKING](https://img.shields.io/badge/CAMERA-HACKING-ff00c8?style=for-the-badge&labelColor=050505)
+![REVERSE ENGINEERING](https://img.shields.io/badge/REVERSE-ENGINEERING-00d9ff?style=for-the-badge&labelColor=050505)
+![1994 2026](https://img.shields.io/badge/1994-2026-ffcc00?style=for-the-badge&labelColor=050505)
+
+
+```text
  /$$$$$$$$ /$$   /$$ /$$$$$$ /$$$$$$$   /$$$$$$        /$$$$$$$$ /$$    /$$
 | $$_____/| $$  /$$/|_  $$_/| $$__  $$ /$$__  $$      |__  $$__/| $$   | $$
 | $$      | $$ /$$/   | $$  | $$  \ $$| $$  \ $$         | $$   | $$   | $$
@@ -12,26 +18,30 @@
 
                  1 9 9 4  —  2 0 2 6
       [ UNDERGROUND ] [ REVERSE ENGINEERING ] [ IRC ]
-\`\`\`
+```
 
 > **WE DON'T WAIT FOR FEATURES. WE FIND THEM.**
 >
 > Sony camera firmware research // hardware limits // hidden modes // experiments.
 
-\`\`\`text
+```text
 [NET] EKIPA                 [STATUS] ONLINE
 [IRC] https://ekipa.tv/irc/
 [ENTRY] #lobby              [ACCESS] NICK ONLY
 [TOPIC] CAMERA HACKING / FIRMWARE / OPEN GATE
-\`\`\`
+```
 
-## ENTER THE UNDERGROUND
+```text
+╔══════════════════════════════════════════════════════════╗
+║  ENTER THE UNDERGROUND                                  ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **[>>> JOIN EKIPA IRC <<<](https://ekipa.tv/irc/)**
 
-Old-school IRC. No registration for regular chat. Pick a nick, enter \`#lobby\`, and talk to people who are actually taking cameras apart — in software.
+Old-school IRC. No registration for regular chat. Pick a nick, enter `#lobby`, and talk to people who are actually taking cameras apart — in software.
 
-\`\`\`text
+```text
 *** WELCOME TO EKIPA.TV
 *** /list                 show channels
 *** /join #a7r3-opengate  camera hacking discussion
@@ -39,35 +49,47 @@ Old-school IRC. No registration for regular chat. Pick a nick, enter \`#lobby\`,
 *** /join #ekipa          underground general chat
 *** /join #yourchannel    create / join your own channel
 *** TAB                   complete channel / nickname (web client)
-\`\`\`
+```
 
 | CHANNEL | SIGNAL |
 | :--- | :--- |
-| \`#lobby\` | ENTRY POINT // waiting room |
-| \`#ekipa\` | UNDERGROUND // general |
-| \`#a7r3-opengate\` | CAMERA HACKING // open-gate research |
-| \`#firmware\` | BINARIES // reverse engineering |
+| `#lobby` | ENTRY POINT // waiting room |
+| `#ekipa` | UNDERGROUND // general |
+| `#a7r3-opengate` | CAMERA HACKING // open-gate research |
+| `#firmware` | BINARIES // reverse engineering |
 
 Messages are stored on the IRC server, with a configured 30-day retention window and up to 50 messages replayed when joining. Channels can be created through standard IRC commands. An AI-connected IRC bot is **planned**, not yet live.
 
-## CAMERA HACKING // THE REAL WORK
+```text
+╔══════════════════════════════════════════════════════════╗
+║  CAMERA HACKING // THE REAL WORK                        ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 This repository documents **hands-on research into Sony A7 III (ILCE-7M3) firmware 4.04**: service-mode access, sensor readout, video timing, image pipeline registers, RAM-only test patches and attempts to unlock a taller / open-gate video frame.
 
-\`\`\`text
+```text
 [01] READ THE FIRMWARE
 [02] TRACE THE IMAGE PIPELINE
 [03] PATCH THE RUNNING CAMERA
 [04] CAPTURE THE RESULT
 [05] READ THE LOGS
 [06] REPEAT UNTIL THE HARDWARE TELLS THE TRUTH
-\`\`\`
+```
 
 The tests are experimental. **Open-gate recording is not yet confirmed working.** Camera behavior, failed hypotheses, logs and the next test steps are documented below — including crashes, freezes and corrections to earlier interpretations.
 
-### FIELD NOTES // TEST KITS
+```text
+╔══════════════════════════════════════════════════════════╗
+║  FIELD NOTES // TEST KITS                               ║
+╚══════════════════════════════════════════════════════════╝
+```
 
-## Kit 2 v14 (2026-11-28): open-gate tests and debug dump
+```text
+╔══════════════════════════════════════════════════════════════╗
+║  KIT 2 V14 (2026-11-28): OPEN-GATE TESTS AND DEBUG DUMP     ║
+╚══════════════════════════════════════════════════════════════╝
+```
 
 **v14, after the v13 run.** Tests 14 and 15 stood still exactly like tests 12 and 13: the link generator at line 156, column 53, in every print. So the drive table is not the cause, and the reading given for v13 ("the image stage ends each frame 92 lines short") was wrong.
 
@@ -94,7 +116,11 @@ Why the frame is late: every test since test 3 writes the sensor's block registe
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v13 (2026-11-27): the drive table (not the cause)
+```text
+╔═══════════════════════════════════════════════════════════════╗
+║  KIT 2 V13 (2026-11-27): THE DRIVE TABLE (NOT THE CAUSE)     ║
+╚═══════════════════════════════════════════════════════════════╝
+```
 
 **v13, after the v12 run.** Tests 12 and 13 froze the picture after one frame. The camera stayed responsive and the dumps were taken in that state.
 
@@ -121,7 +147,11 @@ The front end's drive table is the one front-end table tests 12 and 13 left at t
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v12 (2026-11-27): the frame-memory ports
+```text
+╔══════════════════════════════════════════════════════════╗
+║  KIT 2 V12 (2026-11-27): THE FRAME-MEMORY PORTS         ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v12, after the v11 run.** Test 11 (the lines sent 2.7 % faster) recorded the same frame as test 9: picture to row 2119, noise below. So the line period was not the cause, and the time budget given for v11 is withdrawn. It was a coincidence of two numbers, one of them from a row-to-line conversion that was off by nine lines.
 
@@ -144,7 +174,11 @@ Its status print shows the front end's output-format generator resting at line 3
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v11 (2026-11-27): the line period (withdrawn)
+```text
+╔═══════════════════════════════════════════════════════════╗
+║  KIT 2 V11 (2026-11-27): THE LINE PERIOD (WITHDRAWN)     ║
+╚═══════════════════════════════════════════════════════════╝
+```
 
 **v11, after the v10 run.** Test 9 removed the black bar and the strip under it in every frame. So the front end's stock frame was what caused them.
 
@@ -161,7 +195,11 @@ The test 9 frame then ran out of time. The front end sends the frame one line ev
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v10 (2026-11-27): the front end
+```text
+╔══════════════════════════════════════════════════════════╗
+║  KIT 2 V10 (2026-11-27): THE FRONT END                  ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v10, after the v9 run and a trace of the picture path.** Tests 7 and 8 recorded test 3's frame again, so neither the timing pair's line count nor the sensor's row count moves the cut.
 
@@ -179,7 +217,11 @@ The trace found a stage that none of the eight tests had written. The picture go
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v9 (2026-11-27): which count has a twin
+```text
+╔══════════════════════════════════════════════════════════╗
+║  KIT 2 V9 (2026-11-27): WHICH COUNT HAS A TWIN          ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v9, after the v8 run.** Test 6 (test 3 with the first sensor row at 281) recorded the same frame as tests 3 and 5: picture rows 0 to 2136, black to 2155, four strip rows. So the first row does not matter, and the reading that the last sensor row is pinned is wrong.
 
@@ -196,7 +238,11 @@ A second tester's test 6 run could not be used: `norestart` was not run, so the 
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v8 (2026-11-27): the first row
+```text
+╔══════════════════════════════════════════════════════════╗
+║  KIT 2 V8 (2026-11-27): THE FIRST ROW                   ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v8, after the v7 run.** Test 5 (test 3 plus the size row) wrote cleanly and recorded the same frame as test 3: picture rows 0 to 2136, black to 2155, four strip rows. The refresh loop ran as before (129 retries). So the size row does not set the last row, and that idea is closed.
 
@@ -209,7 +255,11 @@ A second tester's test 5 run could not be used: the camera was at 30p (the dump 
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v7 (2026-11-27): the size row
+```text
+╔══════════════════════════════════════════════════════════╗
+║  KIT 2 V7 (2026-11-27): THE SIZE ROW                    ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v7, after the v6 run.** Test 3 (92 more rows, line period stock) still stutters, so the shortened line period is cleared. The tester's camera clips gave the next clue. Each recorded frame ends early: picture, a black band, then the top rows of the picture again.
 
@@ -226,7 +276,11 @@ Checked before building: three other words of that read-out row hold live values
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).** The answer is in the clip: picture down to row 2159 means the size row was it.
 
-### Kit 2 v6 (2026-11-27): the line count alone
+```text
+╔══════════════════════════════════════════════════════════╗
+║  KIT 2 V6 (2026-11-27): THE LINE COUNT ALONE            ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v6, after the timing read.** The first tester ran v5 (59.94 system): three dumps with the dial on movie.
 
@@ -245,7 +299,11 @@ All eight libraries were rebuilt (the design header changed); only test 3 behave
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v5 (2026-11-27): the timing read
+```text
+╔══════════════════════════════════════════════════════════╗
+║  KIT 2 V5 (2026-11-27): THE TIMING READ                 ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v5, after the fourth run.** The first tester ran v4 (test 4 only; test 2 was refused because put back was skipped). The switch byte held its value. With the forced restart off the camera stayed on and stuttered. With the refresh loop off the picture was jittery and very dark. The dump shows the loop's "lost output sync" path did run. So the loop is not a false alarm: the output sync of each frame is stamped in a different frame than the firmware expects, and with the loop off the per-frame sequence (exposure among it) runs out of step.
 
@@ -253,7 +311,11 @@ The dumps also showed that the imaging pipeline stops when USB starts, and that 
 
 **Tester steps: [K2_TEST.md](K2_TEST.md).**
 
-### Kit 2 v4 (2026-11-27): the refresh loop's switches
+```text
+╔══════════════════════════════════════════════════════════╗
+║  KIT 2 V4 (2026-11-27): THE REFRESH LOOP'S SWITCHES     ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v4, after the third run.** A second tester ran v3 on a 50-system (PAL) camera. Tests 2, 3 and 4 each wrote correctly and each showed the open-gate picture on the screen for about a second after the dial went to movie. Then the camera restarted itself at the same place as in the earlier run (`0x639357b0`), and was stock again. So with the timing pair matched, the picture path works at all three heights, and the line rate is not what stops it. What stops it is the firmware's output-sync refresh loop: something starts it every frame, and after ten retries in a row it forces the restart.
 
@@ -268,7 +330,11 @@ Put back clears both. The dump now also copies the object holding that byte, the
 
 What is still not known is which of the loop's three triggers fires, and why. The v4 run is built to answer the first.
 
-### What v3 changed (still in the kit)
+```text
+╔══════════════════════════════════════════════════════════╗
+║  WHAT V3 CHANGED (STILL IN THE KIT)                     ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 **v3, after the second run.** On the first tester's camera, v2's test 1 (the sensor reads its whole height) ran with no fault. v2's test 2 restarted the camera when movie mode started. The dump taken right after the restart holds the fault in the kernel log: the firmware's own forced stop, `S-Ele Refresh ng force exception`, which it runs after ten failed attempts to restart a lost output sync. The restart reloaded the camera's program, so everything was stock again without a battery pull.
 
@@ -323,7 +389,11 @@ Commands, from `windows` (after `setup.cmd`):
     .venv\Scripts\python.exe -I -B tools\camera_tests\K2_open_gate\m3og.py test2 --dry-run
     .venv\Scripts\python.exe -I -B tools\camera_tests\K2_open_gate\m3og.py dump --go --firmware-shown 4.04
 
-## Kit 1 v2: service-mode file check (done: `4.04 CONFIRMED` on the first tester's camera)
+```text
+╔═══════════════════════════════════════════════════════════════════════════════════════════════╗
+║  KIT 1 V2: SERVICE-MODE FILE CHECK (DONE: `4.04 CONFIRMED` ON THE FIRST TESTER'S CAMERA)     ║
+╚═══════════════════════════════════════════════════════════════════════════════════════════════╝
+```
 
 **Kit 1 v2 (2026-11-26).** The first run of kit 1 logged in to service mode, then its first file read answered `0x10000004`. The 4.04 firmware explains why. Every service file command mounts the camera's service work area (`/dev/nflasha6` on `/tmp/jiritsu`). Only Sony's own Jiritsu MOUNT command creates that folder, and kit 1 v1 never sent it, because the A7 IV kits it came from do not need it. v2 sends MOUNT before the reads and always sends the matching unmount afterwards. Short tester steps: [K1V2_TEST.md](K1V2_TEST.md). The [public USB file check](PMHOME_TEST.md) has already been done (`control_match`).
 
@@ -340,7 +410,11 @@ It answers four questions before anything else is built for this camera:
 
 Everything later (memory reads, then any patch) depends on these answers.
 
-## What it does
+```text
+╔══════════════════════════════════════════════════════════╗
+║  WHAT IT DOES                                           ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 One USB session with the camera in Mass Storage mode:
 
@@ -371,14 +445,22 @@ The script refuses anything else before a byte leaves the PC: write, delete, for
 
 The settings backup is **not** read, because it would carry personal data. Large files are not saved, only their size and checksum.
 
-## Before you start
+```text
+╔══════════════════════════════════════════════════════════╗
+║  BEFORE YOU START                                       ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 1. The camera's menu must show **Ver. 4.04** (MENU → Setup → Version). On any other version, stop and tell us the version.
 2. **USB Connection Mode: Mass Storage** (MENU → Setup → USB Connection). Note your current setting so you can put it back.
 3. A charged battery and a memory card in the camera.
 4. Unplug other Sony USB devices from the PC.
 
-## Windows, once
+```text
+╔══════════════════════════════════════════════════════════╗
+║  WINDOWS, ONCE                                          ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 1. Install Python 3.10 or later from python.org, with the "py launcher".
 2. Run `windows/setup.cmd`.
@@ -388,7 +470,11 @@ The settings backup is **not** read, because it would carry personal data. Large
    - The first run switches the camera to service mode, where it shows up as a new device, probably `054C:0336`. It does not stay there long enough to do this by hand. So beforehand, in Zadig: Device → Create New Device, any name, USB ID `054C` `0336`, libusb-win32, Install Driver.
    - `windows/list_devices.cmd` shows what Windows and libusb see. It sends nothing.
 
-## macOS users
+```text
+╔══════════════════════════════════════════════════════════╗
+║  MACOS USERS                                            ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 1. You must have python 3.10 or later (if you have Xcode Tools that works too, run xcode-select --install in terminal if you're unsure)
 2. Run macos/setup.command by dragging it into your terminal window, running it directly from finder usually results in a ton of permissions errors.
@@ -396,14 +482,22 @@ The settings backup is **not** read, because it would carry personal data. Large
 4. Run macos/list_devices.command the same way too.
 5. Run macos/check_readonly.command. This runs kit 1 v2 (the service-mode file check).
 
-## The run
+```text
+╔══════════════════════════════════════════════════════════╗
+║  THE RUN                                                ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 1. Camera on, Mass Storage mode, connected.
 2. Run `windows/check_readonly.cmd` and type the version the camera's menu shows (`4.04`).
 3. On a first run it may stop with "EXPECTED on a first run: … no libusb driver yet". Leave the camera on and connected, do the Zadig step for the service device, and run again.
 4. The end of the output shows the verdict: `4.04 CONFIRMED`, `NOT MATCHING: <files>` or `UNVERIFIED: …`.
 
-## Please send back
+```text
+╔══════════════════════════════════════════════════════════╗
+║  PLEASE SEND BACK                                       ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 The newest folder in `windows/camera_private` (zip it), and one line on what the camera's screen showed during and after the run. The folder holds:
 - `transcript.jsonl` (everything printed and every USB exchange);
@@ -412,7 +506,11 @@ The newest folder in `windows/camera_private` (zip it), and one line on what the
 
 Serial numbers are masked in the device listings.
 
-## What is known so far (static analysis of the 4.04 update)
+```text
+╔═════════════════════════════════════════════════════════════════╗
+║  WHAT IS KNOWN SO FAR (STATIC ANALYSIS OF THE 4.04 UPDATE)     ║
+╚═════════════════════════════════════════════════════════════════╝
+```
 
 - The A7 III's service library holds the same login keys as the A7 IV's. Its file commands have the same command numbers.
 - Its video codec is the A7 IV's codec family. The codec firmware has a complete 10-bit path, and the camera's encoder tables already contain 10-bit 4:2:2 rows that its menus never use.
@@ -420,6 +518,10 @@ Serial numbers are masked in the device listings.
 
 On the first tester's camera, the service-mode login and `READ_HASP` worked (kit 1 v1). The built-in PMHOME volume matches 4.04 (public USB file check). Kit 1 v2 confirmed 4.04 and the service file route. Kit 2 is the next step.
 
-## Licence and third-party code
+```text
+╔══════════════════════════════════════════════════════════╗
+║  LICENCE AND THIRD-PARTY CODE                           ║
+╚══════════════════════════════════════════════════════════╝
+```
 
 `windows/tools/third_party/sony-pmca-re` holds the unmodified USB transport files of [Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE), pinned by checksum (`PINNED.json`). The `CT1_usb_first_contact` scripts are the A7 IV / A7S III kits' guarded USB layer, copied unchanged (`PROVENANCE.json`). No Sony firmware file is included. Kit 1 carries only sizes and checksums. Kit 2's helper (`m3og_design.h`, and the twelve libraries built from it) carries the 4.04 contents of the three small tables it checks and changes: the sensor register list (5,496 bytes), two front-end records (1,344 bytes each) and two 8-byte timing rows, plus checksums of two code ranges and 16 pages.
