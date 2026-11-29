@@ -120,3 +120,11 @@ This repository is a **fork**, not a claim of authorship of the upstream researc
 ```
 
 **[CONNECT → EKIPA.TV / IRC](https://ekipa.tv/irc/)**
+
+```text
+╔════════════════════════════════════════════════════════════╗
+║  06 // SONY VIRTUAL CAMERA LAB                             ║
+╚════════════════════════════════════════════════════════════╝
+```
+
+**[OFFLINE FLASH & ELF INSPECTION LAB](virtual-camera-lab/README.md)** — Phase 0 tooling added. Read-only analysis; full camera emulation and Open Gate remain unverified.
