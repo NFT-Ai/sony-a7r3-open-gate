@@ -1,3 +1,11 @@
+# ==========================================================================
+# OPIS PO POLSKU
+# --------------------------------------------------------------------------
+# Testy narzedzia lab.py — parsera ELF i skanera drzewa plikow.
+# test_non_elf  — plik nie-ELF zwraca None.
+# test_elf_arm_32 — rozpoznanie ELF ARM 32-bit (machine, entry) i zliczenie w drzewie.
+# Bez aparatu i bez firmware; dane syntetyczne w katalogu tymczasowym.
+# ==========================================================================
 import importlib.util
 from pathlib import Path
 import struct
