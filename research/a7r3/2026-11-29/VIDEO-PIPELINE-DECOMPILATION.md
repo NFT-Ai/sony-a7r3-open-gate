@@ -82,6 +82,19 @@ pól `+0x74` oraz `+0xb8`, wybieranych flagami z `RecLineInfo`. Wysokość bufor
 Wg publicznej analizy ZV-E10 offsety writer-a AIF/RdcW0 to `+0x24`=aktywne bajty linii,
 `+0x28`=odstęp linii — zgodne z zapisami tutaj (PRAWDOPODOBNE, do potwierdzenia na A7R III).
 
+## 4a. `senser_*` w `libObj.so` = cykl życia, NIE geometria — POTWIERDZONE (dekompilacja)
+
+Dekompilacja `senser_init` (@`0x8385bc`), `senser_sus` (@`0x838650`), `senser_res` (@`0x8386cc`)
+w `libObj.so`:
+- To **zarządzanie cyklem życia** podsystemu „senser": `init` / `sus` = suspend / `res` = **resume**
+  (nie „resolution"!). `senser_res(8)` na zdarzeniu wznowienia reinicjalizuje i woła
+  `sens_adjCmd_init`; `senser_sus` sygnalizuje semafory i `sens_adjCmd_exit`.
+- **Nie zawierają** wymiarów ani konfiguracji odczytu — delegują do `sens_adjCmd_*` i `FUN_0083913x`.
+
+**Korekta nazewnictwa (ważna):** `senser_res` to *resume*, nie *resolution*. Zgodnie z ostrzeżeniem
+briefu: nazwa nie przesądza funkcji. Geometria odczytu sensora leży w `av-cam.bin` (tablice z §2)
+i ścieżce `sens_adjCmd`/sterownika, nie w tych wrapperach `libObj`.
+
 ## 5. Architektura scenariuszy = OSAL/UIPC — POTWIERDZONE
 
 - `scenario/*.so` eksportują `scenario_run(argc,argv)`, zależą od **`libosal_uipc.so`** i wołają
