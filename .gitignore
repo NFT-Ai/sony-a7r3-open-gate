@@ -17,3 +17,12 @@ analysis/
 camera_private/
 .venv-analysis/
 .venv-extfs/
+
+# Sony A7R III firmware dumps and extracted images — never publish binaries.
+nflasha
+*.img
+*.bin
+*.elf
+*.so
+*.uxc
+research/a7r3/firmware/
