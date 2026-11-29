@@ -64,21 +64,41 @@ klatkę. Czy mieści się w budżecie klatki przy 24/25/30p — rozstrzyga timin
 albo pomiaru. Doświadczenie A7 III: pełna wysokość docierała, ale aparat **restartował się** —
 wskazuje, że to właśnie timing jest realną barierą, nie geometria.
 
-## 3. Dekompilacja `av-cam.bin` (Ghidra @ base 0x635c6000) — w toku
+## 3. Dekompilacja `av-cam.bin` (Ghidra @ base 0x635c6000) — WYKONANA, wynik rozstrzygający
 
-Import raw ARM/Thumb 18 MB przy bazie `0x635c6000` uruchomiony. Po analizie: xref do tablic
-geometrii (`0x63dd3140`), deskryptorów (`0x646be378`) i rejestrów sensora (`0x637b15f4`), oraz
-dekompilacja konsumentów (builder listy trybów — H1; ścieżka timingu — H2). Wyniki dopisane po
-zakończeniu analizy. *(Jeśli analiza nie dojdzie do końca w rozsądnym czasie, pozostaje jako
-udokumentowany następny krok — przełom z §0 i tak go odblokowuje.)*
+Import raw ARM/Thumb 18 MB przy bazie `0x635c6000` **zakończony sukcesem** (analiza Ghidra OK).
+Uruchomiono xref + próbę dekompilacji konsumentów tablic. **Wynik rozstrzygający, ale negatywny
+dla metody statycznej:**
 
-## Wniosek pośredni
-- **H1:** zlokalizowano tablice trybów/deskryptorów i bazę; builder-kod do dekompilacji (§3).
-  Brak dowodu aktywnego filtra 3:2 — hipoteza „menu po prostu nie ma 3:2" jest otwarta.
-- **H2:** pełny odczyt 3:2 `7952×5304` istnieje; bariera to **timing** (5304 vs 4472 linii),
-  zlokalizowany w tablicy rejestrów `0x637b15f4` — wymaga dekompilacji ścieżki timingu / mapy
-  rejestrów.
+- **Liczba literałów absolutnych wskazujących na tablice:** tablica trybów `0x63dd3140` → **0**,
+  geometria sensora `0x63e57db0` → **0**, rejestry sensora `0x637b15f4` → **0**, początek tablicy
+  trybów `0x63dd30f8` → **0**. Jedyny literał to sama tablica deskryptorów (`0x646be378`, 1×, w
+  regionie danych).
+- **Wniosek:** **żadna z tablic nie jest adresowana absolutnym wskaźnikiem w kodzie.** Konsumenci
+  sięgają je przez **adresowanie względne (base + offset)** od wskaźników ustawianych w runtime
+  (prawdopodobnie przez loader av-cam kopiujący/wiążący segmenty). Dlatego **statyczny xref
+  absolutny nie może znaleźć kodu buildera listy trybów (H1) ani ścieżki timingu (H2).**
+- Ref zgłoszony przez Ghidrę do `0x637b15f4` (z `0x637b15d2`) oraz kandydat „handlera" `0x637af44f`
+  okazały się **danymi**, nie kodem (dekompilacja → „bad instruction data"). Auto-analiza surowego
+  bloba bez sekcji/symboli nie odtwarza pełnej grafu wywołań.
 
-Open Gate A7R III: **nadal niepotwierdzony.** Postęp: zdekodowano format `av-cam.bin` (baza
-`0x635c6000`), zlokalizowano wszystkie kluczowe tablice (tryby, deskryptory, geometria sensora,
-rejestry timingu) — co zamienia „nie wiadomo gdzie szukać" w konkretne, zaadresowane cele.
+**Co to oznacza dla dalszej pracy (uczciwie):** dojście do kodu buildera/timingu wymaga
+**analizy dynamicznej** — emulacji inicjalizacji `av-cam.bin` (loader kopiuje segmenty i ustawia
+wskaźniki bazowe; przechwycenie tych wskaźników pozwoli zlokalizować konsumentów), albo **mapy
+rejestrów sensora** (do odczytania timingu wprost z tablicy `0x637b15f4`). Oba to osobne, większe
+etapy. Harness Unicorn z PR #7 jest podstawą pod pierwszy wariant.
+
+## Wniosek końcowy
+- **H1:** zlokalizowano tablice trybów (`0x63dd3140`) i deskryptorów (`0x646be378`) oraz bazę
+  `av-cam.bin`. **Brak dowodu aktywnego filtra 3:2.** Tablice sięgane względnie → builder-kod
+  nieosiągalny statycznie; hipoteza „menu A7R III po prostu nie definiuje pozycji 3:2" pozostaje
+  najprostszym wyjaśnieniem, **niezweryfikowana**.
+- **H2:** pełny odczyt 3:2 `7952×5304` **istnieje** (VA `0x63e57db0`); realna bariera to **timing
+  odczytu** (5304 vs 4472 linii/klatkę), fizycznie w tablicy rejestrów `0x637b15f4` — do odczytania
+  potrzebna mapa rejestrów sensora lub pomiar. Zgodne z zachowaniem A7 III (restart przy pełnej
+  wysokości).
+
+Open Gate A7R III: **nadal niepotwierdzony.** Rzetelny postęp tego etapu: zdekodowano format
+`av-cam.bin` (baza `0x635c6000`), zaadresowano wszystkie kluczowe tablice, **i ustalono, dlaczego
+dalsze kroki wymagają analizy dynamicznej** (adresowanie względne, 0 literałów absolutnych) — to
+zamyka drogę „na skróty" przez statyczny xref i wyznacza konkretny następny krok.
