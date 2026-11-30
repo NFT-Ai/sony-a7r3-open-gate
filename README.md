@@ -136,3 +136,57 @@ This repository is a **fork**, not a claim of authorship of the upstream researc
 ```
 
 **[OFFLINE FLASH & ELF INSPECTION LAB](virtual-camera-lab/README.md)** — Phase 0 tooling added. Read-only analysis; full camera emulation and Open Gate remain unverified.
+
+```text
+╔════════════════════════════════════════════════════════════╗
+║  07 // OPEN GATE — DATA-FLOW PRESENTATION                 ║
+╚════════════════════════════════════════════════════════════╝
+[DECK]    SENSOR → NODES → ENCODER, BYTE-LEVEL TRACE
+[SCOPE]   ILCE-7RM3 // FIRMWARE 3.10 // UNMODIFIED
+[VERDICT] OPEN GATE VIDEO NOT FEASIBLE ON STOCK FW 3.10
+[METHOD]  STATIC RE + UNICORN // CAMERA UNTOUCHED // FILES READ-ONLY
+```
+
+Byte-level trace of the A7R III imaging pipeline — from the full 3:2 sensor
+readout, through every processing node, to the video encoder — answering one
+question: can the camera record **3:2 full-sensor video**? Slide by slide below.
+Negative result: a documented architectural block, **not** a claimed unlock.
+
+**01 — Open Gate on the Sony A7R III** · the question and the method
+![Open Gate on the Sony A7R III — cover](docs/deck/01-cover.png)
+
+**02 — What "Open Gate" would mean on this body** · 3:2 stills vs 16:9 video
+![What Open Gate would mean on this body](docs/deck/02-question.png)
+
+**03 — Method** · two independent lines of evidence (static RE + Unicorn)
+![Method — two independent lines of evidence](docs/deck/03-method.png)
+
+**04 — Data-flow map** · where 3:2 survives, and where it dies
+![Data-flow map — sensor to encoder](docs/deck/04-flowmap.png)
+
+**05 — Node 1 · Sensor & geometry tables** · the 3:2 full frame really exists
+![Node 1 — sensor and geometry tables](docs/deck/05-node-sensor.png)
+
+**06 — Node 2 · The path split** · stills and video speak different aspect languages
+![Node 2 — stills vs video aspect](docs/deck/06-node-split.png)
+
+**07 — Node 3 · Video resolution table** · no 3:2 hides on the resolution axis
+![Node 3 — video resolution table](docs/deck/07-node-resolution.png)
+
+**08 — Node 4 · The choke point** · one function decides the codec aspect, and it can't say 3:2
+![Node 4 — the codec choke point](docs/deck/08-node-choke.png)
+
+**09 — Node 5 · Encoder entries** · EncOpen / EncStart only marshal, they decide nothing
+![Node 5 — encoder entries](docs/deck/09-node-encoder.png)
+
+**10 — The block points** · four independent layers each stop 3:2 video
+![Four independent block layers](docs/deck/10-blocks.png)
+
+**11 — Verdict** · Open Gate video is not feasible on fw 3.10 — unmodified
+![Verdict — Open Gate video not feasible on unmodified fw 3.10](docs/deck/11-verdict.png)
+
+**12 — Evidence & reproducibility** · every claim reproducible from one checkout
+![Evidence and reproducibility](docs/deck/12-evidence.png)
+
+*Deck sources: `research/a7r3/2026-11-30/` (ETAP 1–10). Addresses, SHA-256 hashes
+and reproducible commands are in those reports. Camera never modified.*
